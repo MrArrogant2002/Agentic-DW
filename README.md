@@ -1,11 +1,17 @@
-# Autonomous SQL Agent Data Warehouse (Baseline)
+# Agentic-DW: autonomous SQL agent over a data warehouse
 
-This repository now includes a baseline implementation for:
+Ask a business question in plain English and get back SQL results and written insights. Agentic-DW loads raw retail sales data into a PostgreSQL star schema, then uses a local LLM (through Ollama) to plan the analysis, write the SQL, run it with one automatic retry on failure, and summarize the result.
 
-- Data warehouse schema (`agentic_ai_db.sql`)
-- Reproducible ETL pipeline (`etl/`)
-- Validation SQL pack (`sql/validations/`)
-- Phase 4 API baseline (`api/`, `agent/`)
+## What's in it
+
+- **Warehouse schema:** `agentic_ai_db.sql`
+- **ETL pipeline:** `etl/` extracts, cleans and loads `data.csv`, with explicit rejection rules
+- **Agent:** `agent/` planner, SQL generator, executor, evaluator and insight generator
+- **Database adapters:** `adapters/` for PostgreSQL, SQLite and MySQL
+- **FastAPI service:** `api/` dataset onboarding, `/analyze`, structured reports and evaluation metrics
+- **Mining modules:** `mining/` trend analysis, RFM segmentation and customer clustering
+- **Evaluation:** `evaluation/` campaign harness (mock and live modes) and a PostgreSQL `EXPLAIN ANALYZE` benchmark runner
+- **Validation SQL:** `sql/validations/` with expected outputs
 
 ## Repository Structure
 
@@ -310,6 +316,8 @@ Outputs:
 - `docs/evaluation_report.json`
 - `docs/evaluation.md`
 
+The committed `docs/evaluation.md` comes from the **mock** harness, so its latency and success numbers do not measure a real database or model.
+
 Run PostgreSQL benchmark suite (`EXPLAIN ANALYZE`):
 
 ```bash
@@ -319,6 +327,8 @@ python -m evaluation.benchmark_runner --pretty
 Outputs:
 - `docs/benchmark_report.json`
 - `docs/benchmark_report.md`
+
+Load the schema and run the ETL first. The runner needs the `fact_sales` table to exist.
 
 ## Phase 5 Mining Modules
 
